@@ -2,19 +2,19 @@ public class Document {
     private String name;
     private int pages;
 
-    // Default constructor
+    //Default constructor
     public Document() {
         name = "";
         pages = 0;
     }
 
-    // Full constructor
+    //Full constructor
     public Document(String name, int pages) {
         this.name = name;
         this.pages = pages;
     }
 
-    // Getters
+    //Getters
     public String getName() {
         return name;
     }
@@ -23,7 +23,7 @@ public class Document {
         return pages;
     }
 
-    // Setters
+    //Setters
     public void setName(String name) {
         this.name = name;
     }
@@ -32,13 +32,18 @@ public class Document {
         this.pages = pages;
     }
 
-    // toString
+    //toString
     public String toString() {
         return "Document: " + name + " (" + pages + " pages)";
     }
 
-    // equals
-    public boolean equals(Document other) {
-        return this.name.equals(other.name) && this.pages == other.pages;
-    }
+    //equals
+    @Override
+public boolean equals(Object obj) {
+    if (this == obj) return true;
+    if (obj == null || getClass() != obj.getClass()) return false;
+
+    Document other = (Document) obj;
+    return this.name.equals(other.name);
+}
 }

@@ -9,17 +9,21 @@ public class PrinterQueue {
         queue = new LinkedList<>();
     }
 
-    // Add document
+    //Add document
     public void addDocument(Document document) {
         queue.add(document);
     }
 
-    // Remove specific document
+    //Remove specific document
     public void removeDocument(Document document) {
-        queue.remove(document);
+    if (queue.remove(document)) {
+        System.out.println("Document removed.");
+    } else {
+        System.out.println("Document not found.");
+    }
     }
 
-    // Print (remove from front)
+    //Print (remove from front)
     public void printDocument() {
         if (queue.isEmpty()) {
             System.out.println("Queue is empty.");
@@ -29,12 +33,12 @@ public class PrinterQueue {
         }
     }
 
-    // Get size
+    //Get size
     public int getQueueSize() {
         return queue.size();
     }
 
-    // Get queue
+    //Get queue
     public Queue<Document> getQueue() {
         return queue;
     }

@@ -11,13 +11,13 @@ public class PrinterQueueDriver {
         while (choice != 5) {
             printMenu();
             choice = input.nextInt();
-            input.nextLine(); // clear buffer
+            input.nextLine(); //clear buffer
 
             if (choice == 1) {
-                System.out.print("Enter document name: ");
+                System.out.print("Enter the document name: ");
                 String name = input.nextLine();
 
-                System.out.print("Enter number of pages: ");
+                System.out.print("Enter the number of pages: ");
                 int pages = input.nextInt();
 
                 Document doc = new Document(name, pages);
@@ -26,7 +26,7 @@ public class PrinterQueueDriver {
                 System.out.println("Document added.\n");
 
             } else if (choice == 2) {
-                System.out.print("Enter document name to remove: ");
+                System.out.print("Enter the document name to remove: ");
                 String name = input.nextLine();
 
                 System.out.print("Enter number of pages: ");
@@ -35,7 +35,7 @@ public class PrinterQueueDriver {
                 Document doc = new Document(name, pages);
                 pq.removeDocument(doc);
 
-                System.out.println("Document removed (if found).\n");
+                System.out.println("Document removed.\n");
 
             } else if (choice == 3) {
                 pq.printDocument();
